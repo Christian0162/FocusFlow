@@ -98,6 +98,29 @@ class _HomePageState extends State<HomePage> {
     }
   }
 
+  Future<void> _editTask(Task task, String newTitle) async {
+    try {
+      final updatedTask = await widget.storageService.updateTask(
+        task.id,
+        completed: task.completed,
+        title: newTitle,
+      );
+
+      if (!mounted) {
+        return;
+      }
+
+      setState(() {
+        final index = _tasks.indexWhere((item) => item.id == task.id);
+        if (index != -1) {
+          _tasks[index] = updatedTask;
+        }
+      });
+    } catch (error) {
+      _showError(_formatError(error));
+    }
+  }
+
   Future<void> _removeTask(Task task) async {
     try {
       await widget.storageService.deleteTask(task.id);
@@ -308,6 +331,7 @@ class _HomePageState extends State<HomePage> {
                           final task = _tasks[index];
                           return TaskCard(
                             task: task,
+                            onEdit: (newTitle) => _editTask(task, newTitle),
                             onToggle: () => _toggleTask(task),
                             onDelete: () => _removeTask(task),
                           );

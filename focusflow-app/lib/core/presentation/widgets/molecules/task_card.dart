@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../models/task.dart';
+import '../../widgets/molecules/edit_task_dialog.dart';
 
 class TaskCard extends StatelessWidget {
   const TaskCard({
@@ -8,11 +9,22 @@ class TaskCard extends StatelessWidget {
     required this.task,
     required this.onToggle,
     required this.onDelete,
+    required this.onEdit,
   });
 
   final Task task;
   final VoidCallback onToggle;
   final VoidCallback onDelete;
+  final ValueChanged<String> onEdit;
+
+  void _showEditDialog(BuildContext context) {
+    showDialog<void>(
+      context: context,
+      builder: (context) {
+        return EditTaskDialog(initialTitle: task.title, onSave: onEdit);
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -43,10 +55,16 @@ class TaskCard extends StatelessWidget {
               color: task.completed ? Colors.grey : null,
             ),
           ),
-          trailing: IconButton(
-            key: const ValueKey('task_delete_button'),
-            icon: const Icon(Icons.delete_outline),
-            onPressed: onDelete,
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              IconButton(icon: const Icon(Icons.edit), onPressed: () => _showEditDialog(context)),
+              IconButton(
+                key: const ValueKey('task_delete_button'),
+                icon: const Icon(Icons.delete_outline),
+                onPressed: onDelete,
+              ),
+            ],
           ),
         ),
       ),
