@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: focusflow-backend
+
+  datasource:
+    url: jdbc:sqlite:focusflow.db
+    driver-class-name: org.sqlite.JDBC
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    
+  server:
+    port: 8080
