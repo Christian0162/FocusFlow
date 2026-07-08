@@ -2,11 +2,11 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 
-import '../models/task.dart';
-import '../services/storage_service.dart';
-import '../widgets/progress_card.dart';
-import '../widgets/task_card.dart';
-import 'insights_page.dart';
+import '../../../config/routes/app_routes.dart';
+import '../../../models/task.dart';
+import '../../../services/storage_service.dart';
+import '../widgets/molecules/progress_card.dart';
+import '../widgets/molecules/task_card.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key, required this.storageService});
@@ -275,9 +275,7 @@ class _HomePageState extends State<HomePage> {
                 width: double.infinity,
                 child: OutlinedButton.icon(
                   onPressed: () {
-                    Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => const InsightsPage()),
-                    );
+                    Navigator.of(context).pushNamed(AppRoutes.insights);
                   },
                   icon: const Icon(Icons.insights_outlined),
                   label: const Text('View insights'),
@@ -305,7 +303,7 @@ class _HomePageState extends State<HomePage> {
                       )
                     : ListView.separated(
                         itemCount: _tasks.length,
-                        separatorBuilder: (_, __) => const SizedBox(height: 10),
+                        separatorBuilder: (_, _) => const SizedBox(height: 10),
                         itemBuilder: (context, index) {
                           final task = _tasks[index];
                           return TaskCard(

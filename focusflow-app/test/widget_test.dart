@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../lib/main.dart';
-import '../lib/services/storage_service.dart';
+import 'package:test/main.dart';
+import 'package:test/services/storage_service.dart';
 import 'mock_shared_preferences.dart';
 
 void main() {

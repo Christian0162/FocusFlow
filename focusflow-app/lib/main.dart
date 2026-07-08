@@ -1,33 +1,25 @@
-import 'dart:io';
-
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'screens/home_page.dart';
+import 'config/constants/app_constants.dart';
+import 'config/dio/dio_client.dart';
+import 'config/routes/app_routes.dart';
+import 'config/theme/app_theme.dart';
 import 'services/storage_service.dart';
-
-String _resolveApiBaseUrl() {
-  const envUrl = String.fromEnvironment('API_BASE_URL', defaultValue: '');
-  if (envUrl.isNotEmpty) {
-    return envUrl;
-  }
-
-  if (!kIsWeb && Platform.isAndroid) {
-    return 'http://10.0.2.2:8080/api/tasks';
-  }
-
-  return 'http://localhost:8080/api/tasks';
-}
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final sharedPreferences = await SharedPreferences.getInstance();
+
+  final baseUrl = AppConstants.resolveApiBaseUrl();
+  final dio = DioClient.createDio(baseUrl: baseUrl);
+
   runApp(
     MyApp(
       storageService: StorageService(
         sharedPreferences: sharedPreferences,
-        baseUrl: _resolveApiBaseUrl(),
+        baseUrl: baseUrl,
+        dio: dio,
       ),
     ),
   );
@@ -35,7 +27,11 @@ void main() async {
 
 class MyApp extends StatelessWidget {
   MyApp({super.key, StorageService? storageService})
-      : storageService = storageService ?? StorageService();
+      : storageService = storageService ??
+            StorageService(
+              baseUrl: AppConstants.resolveApiBaseUrl(),
+              dio: DioClient.createDio(),
+            );
 
   final StorageService storageService;
 
@@ -44,12 +40,9 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'FocusFlow',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-        scaffoldBackgroundColor: const Color(0xFFF6F4FF),
-      ),
-      home: HomePage(storageService: storageService),
+      theme: AppTheme.lightTheme,
+      initialRoute: AppRoutes.home,
+      onGenerateRoute: (settings) => AppRoutes.onGenerateRoute(settings, storageService),
     );
   }
 }

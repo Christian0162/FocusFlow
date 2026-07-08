@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import '../lib/models/task.dart';
-import '../lib/services/storage_service.dart';
+import 'package:test/models/task.dart';
+import 'package:test/services/storage_service.dart';
 import 'mock_shared_preferences.dart';
 
 void main() {
